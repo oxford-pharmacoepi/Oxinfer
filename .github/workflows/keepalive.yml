@@ -1,0 +1,21 @@
+name: Keepalive Workflows
+
+on:
+  schedule:
+    - cron: '30 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  keepalive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: gautamkrishnar/keepalive-workflow@v2
+        with:
+          workflow_files: "publish.yml, newsletter.yml, keepalive.yml"
+          time_elapsed: "0"
