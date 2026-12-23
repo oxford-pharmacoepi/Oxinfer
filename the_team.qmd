@@ -14,7 +14,7 @@ Meet the members of the team.
 Name, picture, job title and description of each member of the team is pulled from <https://www.ndorms.ox.ac.uk> please refer to the relevant team to edit it.
 :::
 
-```{r, echo = FALSE, eval = TRUE, results='asis', warning=FALSE, message=FALSE}
+```{r, echo = FALSE, eval = FALSE, results='asis', warning=FALSE, message=FALSE}
 web <- "https://www.ndorms.ox.ac.uk/team/"
 
 x <- dplyr::tibble(
@@ -55,7 +55,7 @@ getLab <- function(line, lab) {
 }
 for (k in seq_len(nrow(x))) {
   nm <- x$ndorms_id[k]
-  content <- readLines(paste0(web, nm, "/"))
+  content <- readLines(paste0(web, nm))
   line <- content[grepl("og:title", content)]
   name <- getLab(line, '"og:title"')
   position <- getLab(line, '"og:description"') |>
