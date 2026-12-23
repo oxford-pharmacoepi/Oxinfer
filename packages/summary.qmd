@@ -182,7 +182,7 @@ The figure below is an attempt to show how our R packages relate to each other. 
 
 ```{r, echo=FALSE, message=FALSE, warning=FALSE}
 get_edges <- function(pkg, type) {
-  pkg_db <- available.packages(repos = "http://cran.us.r-project.org")
+  pkg_db <- available.packages()
   deps <- package_dependencies(pkg, 
                                db = pkg_db, 
                                which = type, 
